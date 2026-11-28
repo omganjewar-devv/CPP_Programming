@@ -1,0 +1,59 @@
+#include <iostream>
+using namespace std;
+
+class Number
+{
+    public : 
+        int *Arr;
+        int iLength;
+
+        Number(int iSize)
+        {
+            cout<<"Inside constructor\n";
+
+            this -> iLength = iSize;
+            this -> Arr = new int[iLength];
+        }
+
+        ~Number()
+        {
+            cout<<"Inside Destructor\n";
+            delete [] this -> Arr;
+        }
+
+        void Accept()
+        {
+            int iCnt = 0;
+            cout<<"Enter the elements : \n";
+            for(iCnt = 0 ; iCnt < iLength ; iCnt++)
+            {
+                cin>>Arr[iCnt];
+            }
+        }
+
+        void Display()
+        {
+            int iCnt = 0;
+            cout<<"The elements of array are : \n";
+            for(iCnt = 0 ; iCnt < iLength ; iCnt++)
+            {
+                cout<<Arr[iCnt]<<endl;
+            }
+        }
+};
+
+int main()
+{
+    // step 1 : allocate the memory 
+    Number *number1 = new Number(5);
+
+    // step 2 : use the memory 
+    number1 -> Accept();
+    number1 -> Display();
+
+    // step 3 : deallocate the memory 
+    delete number1;
+
+    return EXIT_SUCCESS;
+}
+              
